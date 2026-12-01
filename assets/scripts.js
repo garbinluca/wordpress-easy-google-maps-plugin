@@ -1,42 +1,33 @@
 function easyGoogleMapsInitCallback() {
 
-	var maps = document.getElementsByClassName('easy-google-maps');
-	for(let index = 0; index < maps.length; index++) {
+	const maps = document.getElementsByClassName('easy-google-maps');
+	for (let index = 0; index < maps.length; index++) {
 
-		var mapDiv = maps[index];
-		var latitude = parseFloat(mapDiv.dataset.latitude),
-			longitude = parseFloat(mapDiv.dataset.longitude),
-			zoom = parseInt(mapDiv.dataset.zoom || 8),
-			styles = mapDiv.dataset.styles ? JSON.parse(mapDiv.dataset.styles) : [],
-			pin = mapDiv.dataset.pin ? JSON.parse(mapDiv.dataset.pin) : null;
+		const mapDiv = maps[index];
+		const position = {
+			lat: parseFloat(mapDiv.dataset.latitude),
+			lng: parseFloat(mapDiv.dataset.longitude)
+		};
+		const zoom = parseInt(mapDiv.dataset.zoom || 8, 10);
+		const styles = mapDiv.dataset.styles ? JSON.parse(mapDiv.dataset.styles) : [];
+		const pin = mapDiv.dataset.pin ? JSON.parse(mapDiv.dataset.pin) : null;
 
-		var map = new google.maps.Map(mapDiv, {
-			center: {lat: latitude, lng: longitude},
+		const map = new google.maps.Map(mapDiv, {
+			center: position,
 			zoom: zoom,
 			styles: styles
 		});
 
-		var marker = new google.maps.Marker({
-			position: {
-				lat: latitude,
-				lng: longitude
-			},
-			map
-		});
+		const markerOptions = { position: position, map: map };
 
 		if (pin) {
-
-			var markerImage = new google.maps.MarkerImage(
-				pin.src,
-				null,
-				null,
-				null,
-				new google.maps.Size(pin.width, pin.height)
-			);
-
-			marker.setIcon(markerImage);
-
+			markerOptions.icon = {
+				url: pin.src,
+				scaledSize: new google.maps.Size(pin.width, pin.height)
+			};
 		}
+
+		new google.maps.Marker(markerOptions);
 
 	}
 
